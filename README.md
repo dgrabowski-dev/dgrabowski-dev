@@ -18,15 +18,17 @@ I built each repository below from scratch, with made-up or public data. Each on
 |---|---|
 | [**api-security-showcase**](https://github.com/dgrabowski-dev/api-security-showcase) | OAuth 2.0 client credentials with OpenIddict, hardened JWT validation, scope and resource-owner policies, and a YARP gateway with rate limits, each protection backed by a test. |
 | [**energy-analytics-api**](https://github.com/dgrabowski-dev/energy-analytics-api) | A reporting API over a synthetic portfolio of sites and a public dataset, with measured SQL Server performance work: naive vs set-based vs columnstore vs cache. |
-
-## Libraries and templates
-
-| Project | What it shows |
-|---|---|
-| [**price-list-importer**](https://github.com/dgrabowski-dev/price-list-importer) | A NuGet library that imports messy supplier price lists from CSV and Excel: column detection, price parsing, streaming reads. Public API tracked, package validated, throughput measured. |
-| [**ef-core-query-analyzers**](https://github.com/dgrabowski-dev/ef-core-query-analyzers) | Roslyn analyzers with code fixes for EF Core mistakes: queries in loops, filtering after `ToList()`, synchronous queries in async code. |
-| [**worker-service-template**](https://github.com/dgrabowski-dev/worker-service-template) | A `dotnet new` template for workers that are ready for production: graceful drain on shutdown, a liveness check that catches hung loops, retries and dead-lettering, Serilog and OpenTelemetry. |
 | [**distributed-rate-limiter**](https://github.com/dgrabowski-dev/distributed-rate-limiter) | A Redis-backed rate limiter for ASP.NET Core: GCRA in one atomic Lua script, one shared limit across instances, a fallback when Redis is down, a k6 load test in CI. |
+
+## NuGet packages
+
+Three packages on nuget.org, each covering a different layer of a .NET service: getting outside data in safely, catching query mistakes at compile time, and keeping a background service healthy once it runs.
+
+| Package | Layer | What it shows |
+|---|---|---|
+| [**PriceListImporter**](https://github.com/dgrabowski-dev/price-list-importer) | Defensive data ingestion | Imports messy supplier price lists from CSV and Excel: column detection, price parsing, streaming for large files, size limits and zip-bomb protection for uploads. Public API tracked and validated between releases. |
+| [**EfCoreQueryAnalyzers**](https://github.com/dgrabowski-dev/ef-core-query-analyzers) | Compile-time static analysis | Roslyn analyzers with code fixes for EF Core mistakes: queries in loops, filtering after `ToList()`, synchronous queries in async code. |
+| [**WorkerServiceTemplate.ProductionReady**](https://github.com/dgrabowski-dev/worker-service-template) | Runtime operational readiness | A `dotnet new` template for background workers: graceful drain on shutdown, a liveness check that catches hung loops, retries, timeouts and dead-lettering, Serilog and OpenTelemetry. |
 
 ## Writing
 
